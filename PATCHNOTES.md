@@ -1,5 +1,10 @@
 # Patch Notes
 
+## 2026-04-27 - Iteration: GitHub README added
+
+- Added a full `README.md` suitable for GitHub with project overview, features, stack, setup, scripts, structure, and roadmap.
+- Documented the current design direction (Warm & Organic) and linked ongoing iteration logs to `PATCHNOTES.md`.
+
 ## 2026-04-27 - Iteration: Warm & Organic refinement
 
 - Updated design tokens and global CSS to a warm analog-film direction with Taupe/Olive accents, grain texture, and layered shadows.
