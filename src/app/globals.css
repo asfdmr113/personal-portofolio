@@ -1,38 +1,57 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", "SF Pro Display", "Segoe UI", sans-serif;
-  --font-serif: "Iowan Old Style", "Times New Roman", serif;
-  --color-ink-50: #f4f4f2;
-  --color-ink-100: #e8e7e4;
-  --color-ink-800: #1a1a1c;
-  --color-ink-900: #111114;
-  --color-muted-500: #8b8d95;
-  --color-reality-rose: #8f7f86;
-  --color-reality-slate: #697182;
-  --color-reality-olive: #7c8072;
+  --font-sans: "Inter", "Geist", "SF Pro Display", "Segoe UI", sans-serif;
+  --font-serif: "Fraunces", "Sentient", "Iowan Old Style", "Times New Roman", serif;
+  --color-paper-50: #eae7e2;
+  --color-paper-100: #dfd9d2;
+  --color-charcoal-700: #303030;
+  --color-charcoal-900: #212121;
+  --color-terracotta-500: #c1666b;
+  --color-terracotta-400: #ce7a7d;
+  --color-film-sage: #848270;
+  --color-film-blue: #7c8794;
+  --color-taupe-300: #c8b8aa;
+  --color-taupe-500: #9b8675;
+  --color-olive-300: #a7ab8a;
+  --color-olive-500: #7f8562;
 }
 
 :root {
   color-scheme: light;
-  --bg: var(--color-ink-50);
-  --surface: #ffffff;
-  --surface-2: #f2f2f0;
-  --text: var(--color-ink-900);
-  --text-muted: #5c5d64;
-  --border: #ddddda;
+  --bg: var(--color-paper-50);
+  --surface: #f2ede7;
+  --surface-2: #ece5de;
+  --text: var(--color-charcoal-900);
+  --text-muted: #585552;
+  --border: #d6cec5;
+  --accent: var(--color-terracotta-500);
+  --shadow-soft: 0 14px 32px rgba(91, 78, 66, 0.12);
+  --shadow-float: 0 18px 44px rgba(91, 78, 66, 0.18);
+  --shadow-layered:
+    0 2px 4px rgba(84, 70, 60, 0.09),
+    0 10px 24px rgba(84, 70, 60, 0.1),
+    0 24px 42px rgba(84, 70, 60, 0.08);
 }
 
 .dark {
   color-scheme: dark;
-  --bg: var(--color-ink-900);
-  --surface: #17171a;
-  --surface-2: #1f2024;
-  --text: var(--color-ink-50);
-  --text-muted: #b5b7bf;
-  --border: #2a2b31;
+  --bg: #25211f;
+  --surface: #302a27;
+  --surface-2: #3a332f;
+  --text: #ece6df;
+  --text-muted: #c4baaf;
+  --border: #4a413b;
+  --accent: var(--color-terracotta-400);
+  --shadow-soft: 0 14px 32px rgba(9, 8, 8, 0.24);
+  --shadow-float: 0 18px 44px rgba(9, 8, 8, 0.3);
+  --shadow-layered:
+    0 2px 4px rgba(10, 9, 8, 0.16),
+    0 10px 24px rgba(10, 9, 8, 0.2),
+    0 24px 42px rgba(10, 9, 8, 0.22);
 }
 
 * {
@@ -46,6 +65,26 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
+  position: relative;
+}
+
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.16;
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(0, 0, 0, 0.08) 0 0.7px, transparent 0.8px),
+    radial-gradient(circle at 78% 64%, rgba(0, 0, 0, 0.06) 0 0.7px, transparent 0.8px);
+  background-size: 3px 3px, 4px 4px;
+  mix-blend-mode: multiply;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
 }
 
 a {
@@ -56,4 +95,26 @@ a {
 .container {
   width: min(1200px, 92vw);
   margin: 0 auto;
+}
+
+.soft-surface {
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  box-shadow: var(--shadow-layered);
+}
+
+.warm-prose :where(pre) {
+  background: color-mix(in srgb, var(--color-taupe-300) 20%, var(--surface) 80%);
+  border: 1px solid color-mix(in srgb, var(--color-olive-300) 35%, var(--border) 65%);
+  border-radius: 1rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 20px rgba(84, 70, 60, 0.1);
+}
+
+.warm-prose :where(code):not(:where(pre code)) {
+  background: color-mix(in srgb, var(--color-taupe-300) 16%, transparent 84%);
+  border-radius: 0.45rem;
+  padding: 0.14rem 0.36rem;
 }

@@ -9,6 +9,7 @@ export type Project = {
   kind: "photography" | "videography" | "engineering" | "hybrid";
   summary: string;
   coverType: "image" | "video";
+  coverImage: string;
   coverPlaceholder: string;
   metadata: MetadataEntry[];
   technicalSpec: MetadataEntry[];

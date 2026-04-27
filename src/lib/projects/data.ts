@@ -8,6 +8,8 @@ export const projects: Project[] = [
     summary:
       "A cinematic showcase balancing visual storytelling with robust product analytics.",
     coverType: "image",
+    coverImage:
+      "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=80",
     coverPlaceholder: "Muted portrait sequence with soft contrast and filmic texture.",
     metadata: [
       { label: "Stack", value: "TypeScript, PostgreSQL, Supabase" },
@@ -27,6 +29,8 @@ export const projects: Project[] = [
     summary:
       "A still-image sequence focused on motion, texture, and urban minimalism.",
     coverType: "video",
+    coverImage:
+      "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1600&q=80",
     coverPlaceholder: "Slow pan over urban dusk scene, muted tones, shallow depth.",
     metadata: [
       { label: "Gear", value: "Poco F6, 26mm equiv, f/1.7" },
