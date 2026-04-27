@@ -1,0 +1,9 @@
+# 2026 Portfolio Development Rules
+- Use Next.js 16 (App Router) and React 19 features.
+- Styling: Tailwind CSS 4 (CSS-first configuration).
+- Components: Use Shadcn/ui for core components.
+- Animations: Framer Motion for high-end micro-interactions.
+- Performance: Prioritize React Server Components (RSC); use 'use client' only when necessary.
+- Content: Integrate Sanity.io for headless CMS management.
+- Imagery: Use next/image with modern WebP/Avif formats and lazy loading.
+- Tone: Maintain a "Design Engineer" aesthetic—clean, minimalist, with technical depth.
